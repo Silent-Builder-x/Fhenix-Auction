@@ -78,3 +78,15 @@ pnpm test
 ```
 
 *✨ This project represents the demo of Decentralized Confidential Computing (DeCC). No leaks. No cheats. Just Math.*
+
+## 🚀 5. Deployment Status
+
+This project has been successfully deployed and tested on the Ethereum Sepolia testnet. The deployed contract address is:
+
+**0xbc86EF69d63705d9f3C61569dec4c93e2CB4E1DB**
+
+You can verify the contract and interact with it using the provided Hardhat tasks or directly on the Sepolia Etherscan:
+
+- [View Contract on Sepolia Etherscan](https://sepolia.etherscan.io/address/0xbc86EF69d63705d9f3C61569dec4c93e2CB4E1DB)
+
+This deployment demonstrates the full functionality of the FHE-Vickrey protocol, including encrypted bidding, autonomous settlement, and privacy-preserving refunds.
