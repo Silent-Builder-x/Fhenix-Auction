@@ -7,12 +7,12 @@ import "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
 
 /**
  * @title BlindAuction V10.1 (The Ultimate Fusion)
- * @dev 终极全功能版：中继器隐私投标 + 盲财务结算 + 盲退款 + 私密查单 + 平局先到先得。
+ * @dev The ultimate full-featured version: Relayer-supported private bidding, blind financial settlement, blind refunds, private result queries, and first-come-first-served tie-breaking.
  */
 contract BlindAuction {
     using ECDSA for bytes32;
 
-    // --- 公开状态 ---
+    // --- Public States ---
     uint256 public auctionEndTime;
     bool public auctionEnded;
     uint32 public startingPrice;
@@ -23,20 +23,20 @@ contract BlindAuction {
     mapping(address => bool) public hasClaimedRefund;
     mapping(address => bool) public resultCalculated;
 
-    // --- 机密状态：拍卖核心 ---
+    // --- Confidential States: Auction Core ---
     euint32 private highestBid;
     euint32 private secondHighestBid;
     eaddress private encryptedHighestBidder;
     euint32 private reservePrice; 
     euint32 private encryptedStartingPrice;
 
-    // --- 机密状态：财务与所有权 ---
+    // --- Confidential States: Financials and Ownership ---
     eaddress private encryptedItemOwner; 
     euint32 private finalPaymentAmount;
     euint32 private ownerTreasury; 
     ebool private isSold;          
 
-    // --- 机密状态：用户账本与私密结果 ---
+    // --- Confidential States: User Ledger and Private Results ---
     mapping(address => euint32) private encryptedDeposits; 
     mapping(address => ebool) private userIsWinner;       
     mapping(address => euint32) private userPayment;      
@@ -66,7 +66,7 @@ contract BlindAuction {
     }
 
     /**
-     * @dev 支持中继器的隐私投标
+     * @dev Supports relayer-based private bidding.
      */
     function placeBidWithSignature(
         InEuint32 calldata bidValue,
@@ -129,7 +129,7 @@ contract BlindAuction {
         FHE.allowThis(finalPaymentAmount);
         FHE.allowThis(ownerTreasury);
         
-        // 允许 Owner 查看最终最高价和金库
+        // Allow the Owner to view the final highest bid and treasury.
         FHE.allow(highestBid, owner);
         FHE.allow(ownerTreasury, owner);
 
@@ -137,7 +137,7 @@ contract BlindAuction {
     }
 
     /**
-     * @dev 修复后的获取结果接口：命名为 getAuctionResult
+     * @dev Fixed result retrieval interface: named getAuctionResult.
      */
     function getAuctionResult() public view returns (euint32, eaddress, euint32) {
         require(auctionEnded, "Not ended");
